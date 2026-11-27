@@ -10,7 +10,7 @@ export type Lang = "ko" | "en";
 
 const ko = {
   // 공통
-  appName: "PDF 편집기",
+  appName: "PDF Editor",
   cancel: "취소",
   apply: "적용",
   close: "닫기",
@@ -211,7 +211,7 @@ const ko = {
   menuShortcuts: "단축키",
   menuAbout: "정보",
   shortcutsTitle: "단축키",
-  aboutBody: "PDF 편집기. 모든 편집은 이 PC 안에서만 처리됩니다. 제작 이성현.",
+  aboutBody: "PDF Editor. 모든 편집은 이 PC 안에서만 처리됩니다. 제작 이성현.",
   statusReady: "준비",
   statusPage: "페이지",
   statusZoom: "배율",

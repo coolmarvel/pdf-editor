@@ -1,7 +1,7 @@
 ---
 title: TODO
 created: 2026-07-08
-updated: 2026-10-29
+updated: 2026-11-27
 domain: development
 ---
 
@@ -9,6 +9,8 @@ domain: development
 
 ## P1 — 다음 릴리스에서 다뤄야 함
 
+- [ ] **맥 DMG 이름 확인(v1.8.1)** — `scripts/dist-mac.cjs` 표시 이름을 `PDF Editor` 로 바꿨다(내부 번들 `PDFEditor` 유지). 맥에서 `npm run dist:mac` →
+      `PDF Editor.app`·Finder 표시·DMG 볼륨 이름·실행 확인(macOS 미검증, 2026-11-27)
 - [ ] **Rust 엔진 후속(2026-10-29 v1.8.0)**: ① 리드가 모노레포 엔진 최종 `pkg` 를 `src/renderer/src/engine/pkg/` 로 다시 복사하고 README 해시 갱신 → typecheck·test·build·`engine-smoke` 재실행 ② 사용자 설치 테스트(인스톨러 미빌드) — 큰 문서 렌더 속도·메모리, 인쇄, 페이지 추출, 이미지 가져오기(16bit PNG·webp) ③ `npm run dev`(HMR)에서 워커·wasm 로딩 확인 ④ 서체를 넣지 않은 한글 PDF(나눔고딕 대체) 실물 확인 — 스모크 픽스처는 전부 내장 서체 ⑤ 웹처럼 텍스트 수정을 원문 삭제(`page_erase_text`)+벡터 글자로 바꿀지 결정(지금은 흰 덮기 + PNG)
 
 - [ ] **하네스 후속(2026-10-29 (2))**: ① 새 훅(`.claude/settings.json` PreToolUse)이 실제 세션에서 `git add -A`·`.env` 편집을 막는지 확인 ② `docs/domain-contract.md` 의 `assumed` 규칙(워커 복구 PDF-05, 임시 저장 복원 EDT-02)에 e2e 검사를 둘지 결정

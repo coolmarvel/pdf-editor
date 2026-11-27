@@ -1,4 +1,4 @@
-# CLAUDE.md — PDF 편집기 작업 가이드
+# CLAUDE.md — PDF Editor 작업 가이드
 
 이 파일은 **세션이 바뀌어도 맥락을 즉시 복구**하기 위한 진입점이다. Claude Code는 세션 시작 시
 이 파일을 자동으로 읽는다. 아래 "부팅 프로토콜"이 나머지 상태 파일까지 로드하도록 지시한다.
@@ -29,14 +29,14 @@
    ```bash
    npm run dist:win
    V=$(node -p "require('./package.json').version")
-   rm -f /mnt/c/Users/user/Desktop/PDF편집기-Setup-*.exe   # 옛 버전 정리
-   cp "release/PDF편집기-Setup-$V.exe" "/mnt/c/Users/user/Desktop/"
+   rm -f /mnt/c/Users/user/Desktop/seonghyun/PDF-Editor-Setup-*.exe /mnt/c/Users/user/Desktop/seonghyun/PDF편집기-Setup-*.exe   # 옛 버전 정리
+   cp "release/PDF-Editor-Setup-$V.exe" "/mnt/c/Users/user/Desktop/seonghyun/"
 
    # macOS에서 DMG가 필요할 때:
    npm run dist:mac
-   cp "release/PDF편집기-$V-arm64.dmg" "$HOME/Desktop/"
+   cp "release/PDF-Editor-$V-arm64.dmg" "$HOME/Desktop/"
    ```
-   (Windows: WSL에 wine 있음. 데스크톱 = `/mnt/c/Users/user/Desktop`. macOS: 현재 맥의 `~/Desktop`.)
+   (Windows: WSL에 wine 있음. 전달 위치 = 바탕화면 `seonghyun` 폴더. macOS: 현재 맥의 `~/Desktop`.)
 5. 사용자에게 "vX.Y.Z 인스톨러/DMG를 바탕화면에 구웠으니 설치·테스트 후 스크린샷 달라"고 알린다.
 6. 실행하지 않은 검사는 통과로 쓰지 않고 "미실행"으로 적는다. 에이전트 운영은 단일이 기본이고 팀은 필요할 때만이며 그때는 리드만 session-log·todo·공통 설정을 고친다(`docs/agent-workflow.md`). 도구 중립 규칙은 `AGENTS.md`, 업무 불변조건은 `docs/domain-contract.md`.
 7. 훅(`scripts/hooks/`, stdin JSON): `.env` 편집·`git add -A/.` 차단. 고치면 `bash scripts/hooks/test-guards.sh`. push·인스톨러 전 `/release-check`, 보안 리뷰 `/review-security`(`.claude/commands/`). Claude 훅은 Codex 등에는 적용되지 않는다.
@@ -91,8 +91,8 @@
 npm run dev          # 개발 모드 (HMR)
 npm run typecheck    # 타입 검사 (node + web)
 npm test             # core 순수 로직 테스트
-npm run dist:win     # 인스톨러 → release/PDF편집기-Setup-<version>.exe (Wine 필요)
-npm run dist:mac     # DMG → release/PDF편집기-<version>-arm64.dmg (macOS 내부 번들명은 PDFEditor 유지)
+npm run dist:win     # 인스톨러 → release/PDF-Editor-Setup-<version>.exe (Wine 필요)
+npm run dist:mac     # DMG → release/PDF-Editor-<version>-arm64.dmg (macOS 내부 번들명은 PDFEditor 유지)
 npm run pack:win     # Wine 없이 폴더 확인용 → release/win-unpacked/
 
 # Playwright 시각 자가검증 (WSLg 디스플레이 필요; npm run build 후):

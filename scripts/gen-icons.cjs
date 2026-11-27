@@ -180,7 +180,7 @@ const DRAW_SRC = String(function drawSuite() {
     ctx.textAlign = 'center'
     ctx.fillStyle = '#ffffff'
     ctx.font = `700 21px ${FONT}`
-    ctx.fillText('PDF 편집기', w / 2, 204)
+    ctx.fillText('PDF Editor', w / 2, 204)
     ctx.fillStyle = 'rgba(255,255,255,.75)'
     ctx.font = `500 11.5px ${FONT}`
     ctx.fillText('오프라인 PDF 편집', w / 2, 228)
@@ -202,7 +202,7 @@ const DRAW_SRC = String(function drawSuite() {
     ctx.textAlign = 'left'
     ctx.fillStyle = '#1f2430'
     ctx.font = `700 15px ${FONT}`
-    ctx.fillText('PDF 편집기', 58, 33)
+    ctx.fillText('PDF Editor', 58, 33)
   }
 
   function b64FromBytes(bytes) {

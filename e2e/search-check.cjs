@@ -1,4 +1,4 @@
-/* PDF 편집기 E2E — 문서 텍스트 검색 (playwright-core + electron) */
+/* PDF Editor E2E — 문서 텍스트 검색 (playwright-core + electron) */
 const path = require('path')
 const fs = require('fs')
 

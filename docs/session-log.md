@@ -1,7 +1,7 @@
 ---
 title: 세션 로그
 created: 2026-07-08
-updated: 2026-10-29
+updated: 2026-11-27
 domain: development
 ---
 
@@ -9,6 +9,18 @@ domain: development
 
 이 파일이 **"언제 무슨 일이 있었나"의 SSOT**다. 세션마다 최상단에 블록 추가.
 (2026-07-08부터 git 에 올리지만 커밋/푸시는 사용자가 직접·성긴 단위 — git history 를 이력 SSOT 로 삼지 않는다.)
+
+## 2026-11-27 - 설치 표시 이름 PDF Editor 로 (v1.8.1)
+
+- **요청**: 설치형 앱 이름 규칙 통일 — 설치 바이너리는 `File Converter`·`Remote Assist` 처럼 띄어쓴 영문 단어, 프로젝트·서버 이름은 `pdf-editor-live`·`sh-form-designer`
+  처럼 kebab-case. 이 PC 설치본은 이전 것(`D:\pdf-editor`)을 지우고 `D:\PDF Editor` 로 새로 설치. (이전 규칙 "Windows 표시 이름은 한글 `PDF 편집기` 유지"를 대체)
+- **수정**: `PDF 편집기` → `PDF Editor` — `package.json` `productName`·NSIS `shortcutName`·인스톨러 파일 `PDF-Editor-Setup-<판>.exe`, 창 제목(`main/index.ts`·`index.html`),
+  한국어 UI 앱 이름·정보 문구(`i18n.ts`), 설치 마법사 헤더·사이드바 그림(`scripts/gen-icons.cjs` 로 다시 생성 — 앱 아이콘 `icon.png/ico` 는 글자가 없어 원본 유지),
+  라이선스 머리글(BOM 유지), 맥 DMG 스크립트 표시 이름(`dist-mac.cjs`: `PDF Editor.app`·`CFBundleDisplayName`·볼륨 이름·`PDF-Editor-<판>-<arch>.dmg` — 내부 번들 이름
+  `PDFEditor` 는 그대로), `upload-release-mac.sh` 기본값·릴리스 이름, CLAUDE·README·packaging(전달 위치 바탕화면 `seonghyun` 폴더).
+- **그대로 둔 것**: package `name`(`pdf-editor`) → 저장 서명함·언어·스킨(`localStorage`)이 `%AppData%\pdf-editor` 에 그대로 남는다. appId, 앱 아이콘.
+- 버전 1.8.0 → **1.8.1**(package.json·package-lock).
+- **검증**: `npm run typecheck` 통과 · `npm test` **25 통과** · `npm run build` 통과. E2E(`e2e/*.cjs`)·맥 DMG 는 미실행(macOS 미검증 — todo).
 
 ## 2026-10-29 (3) - 엔진 사본 갱신(`bda57ba`: 문서 수준 항목 전체 · 합치기/추출 통합)
 

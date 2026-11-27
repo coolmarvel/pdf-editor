@@ -1,4 +1,4 @@
-/* PDF 편집기 E2E 시각 검증 (playwright-core + electron) */
+/* PDF Editor E2E 시각 검증 (playwright-core + electron) */
 const path = require('path')
 const fs = require('fs')
 

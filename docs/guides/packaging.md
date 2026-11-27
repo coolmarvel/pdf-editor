@@ -29,9 +29,9 @@ Windows 와 macOS 설치 파일을 만드는 현재 규칙의 SSOT다. 여러 �
 
 배포 대상 설치 파일은 최신 버전 기준 3개다.
 
-- Windows: `release/PDF편집기-Setup-<version>.exe`
-- macOS Apple Silicon: `release/PDF편집기-<version>-arm64.dmg`
-- macOS Intel: `release/PDF편집기-<version>-x64.dmg`
+- Windows: `release/PDF-Editor-Setup-<version>.exe`
+- macOS Apple Silicon: `release/PDF-Editor-<version>-arm64.dmg`
+- macOS Intel: `release/PDF-Editor-<version>-x64.dmg`
 
 `x64`는 `x86_64`/`amd64`와 같은 Intel Mac 대상이다. 따라서 `amd64.dmg`라는 별도 파일을 만들지 않고,
 Electron Builder 표준 명칭인 `x64` 파일명으로 통일한다. 새 버전을 굽고 검증한 뒤에는 이전 버전의 exe/dmg는
@@ -45,10 +45,11 @@ Electron Builder 표준 명칭인 `x64` 파일명으로 통일한다. 새 버전
 ## Windows
 
 - 명령: `npm run dist:win`
-- 산출물: `release/PDF편집기-Setup-<version>.exe`
+- 산출물: `release/PDF-Editor-Setup-<version>.exe`
 - 설정: `package.json`의 `build.win`/`build.nsis`
 - App ID: `seonghyunlee.pdfeditor` (`package.json`의 전역 `build.appId`)
-- Windows 표시 이름과 설치 바로가기 이름은 한글 `PDF 편집기`를 유지한다.
+- Windows 표시 이름·설치 바로가기 이름은 `PDF Editor`(1.8.1~, 설치 앱 이름 규칙 2026-11-27 — 1.8.0 이하는 한글 `PDF 편집기`).
+  설정·저장 서명함은 `%AppData%\pdf-editor`(package.json `name`)라 이름을 바꿔도 이어진다.
 
 2026-07-09 이전 Windows 설치본은 예전 appId 로 만들어졌을 수 있다. 새 인스톨러는
 `seonghyunlee.pdfeditor`를 쓰므로, 첫 Windows 실물 테스트에서 기존 설치본 업그레이드/제거 동작을 확인한다.
@@ -60,8 +61,8 @@ Electron Builder 표준 명칭인 `x64` 파일명으로 통일한다. 새 버전
   - `npm run dist:mac:arm64` — Apple Silicon(M1/M2/M3/M4)용
   - `npm run dist:mac:x64` — Intel Mac용 (`x64` = `x86_64` = `amd64`)
 - 산출물:
-  - `release/PDF편집기-<version>-arm64.dmg`
-  - `release/PDF편집기-<version>-x64.dmg`
+  - `release/PDF-Editor-<version>-arm64.dmg`
+  - `release/PDF-Editor-<version>-x64.dmg`
 - 구현: `scripts/dist-mac.cjs`
 - Bundle ID: `seonghyunlee.pdfeditor`
 
@@ -70,8 +71,8 @@ macOS 번들의 내부 이름은 반드시 ASCII `PDFEditor`를 유지한다.
 - `CFBundleName`: `PDFEditor`
 - `CFBundleExecutable`: `PDFEditor`
 - Helper app 이름: `PDFEditor Helper...`
-- 외부 `.app` 폴더명: `PDF 편집기.app`
-- Finder 표시 이름: `CFBundleDisplayName = PDF 편집기`
+- 외부 `.app` 폴더명: `PDF Editor.app`
+- Finder 표시 이름: `CFBundleDisplayName = PDF Editor` (1.8.1~, macOS 미검증 — 맥 세션에서 DMG 확인)
 
 2026-07-09 사고: 내부 제품명/실행 파일명/helper 이름까지 한글 `PDF 편집기`로 만들면 macOS에서
 시작 즉시 `EXC_BREAKPOINT(SIGTRAP)` / `CrBrowserMain` / V8 스택으로 크래시했다. `app.asar`는 정상이고,
@@ -102,11 +103,11 @@ bash scripts/upload-release-mac.sh <classic token> [버전] [dmg 경로]   # dmg
 - 2026-07-10: v1.4.7 mac 스크립트가 버전 하드코딩이라 릴리스마다 복사본이 쌓이던 것을 파라미터화로 정리
   (하드코딩 `upload-release.sh` 삭제).
 
-v1.5.2 예시:
+v1.8.1 예시:
 
 ```bash
-bash scripts/upload-release-mac.sh "$GH_TOKEN" 1.5.2 release/PDF편집기-1.5.2-arm64.dmg
-bash scripts/upload-release-mac.sh "$GH_TOKEN" 1.5.2 release/PDF편집기-1.5.2-x64.dmg
+bash scripts/upload-release-mac.sh "$GH_TOKEN" 1.8.1 release/PDF-Editor-1.8.1-arm64.dmg
+bash scripts/upload-release-mac.sh "$GH_TOKEN" 1.8.1 release/PDF-Editor-1.8.1-x64.dmg
 ```
 
 ## 관련 코드

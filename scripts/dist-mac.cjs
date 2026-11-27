@@ -22,9 +22,9 @@ function requestedArch() {
 const arch = requestedArch()
 const appOutDir = path.join(releaseDir, arch === 'arm64' ? 'mac-arm64' : 'mac')
 const asciiApp = path.join(appOutDir, 'PDFEditor.app')
-const koreanApp = path.join(appOutDir, 'PDF 편집기.app')
+const displayApp = path.join(appOutDir, 'PDF Editor.app')
 const stagingDir = path.join(releaseDir, 'mac-dmg-staging')
-const dmgPath = path.join(releaseDir, `PDF편집기-${pkg.version}-${arch}.dmg`)
+const dmgPath = path.join(releaseDir, `PDF-Editor-${pkg.version}-${arch}.dmg`)
 
 function run(command, args, options = {}) {
   const result = spawnSync(command, args, {
@@ -48,28 +48,28 @@ run(process.execPath, [
   '--dir',
   `--${arch}`,
   '-c.productName=PDFEditor',
-  '-c.mac.extendInfo.CFBundleDisplayName=PDF 편집기'
+  '-c.mac.extendInfo.CFBundleDisplayName=PDF Editor'
 ])
 
 if (!fs.existsSync(asciiApp)) {
   throw new Error(`macOS app bundle was not created: ${asciiApp}`)
 }
 
-fs.rmSync(koreanApp, { recursive: true, force: true })
-fs.renameSync(asciiApp, koreanApp)
+fs.rmSync(displayApp, { recursive: true, force: true })
+fs.renameSync(asciiApp, displayApp)
 
 // Developer ID가 아직 없으므로 로컬 배포용 ad-hoc 서명으로 깨진 내부 프레임워크 서명을 정리한다.
-run('codesign', ['--force', '--deep', '--sign', '-', koreanApp])
-run('codesign', ['--verify', '--deep', '--strict', '--verbose=2', koreanApp])
+run('codesign', ['--force', '--deep', '--sign', '-', displayApp])
+run('codesign', ['--verify', '--deep', '--strict', '--verbose=2', displayApp])
 
 fs.mkdirSync(stagingDir, { recursive: true })
-run('/usr/bin/ditto', [koreanApp, path.join(stagingDir, 'PDF 편집기.app')])
+run('/usr/bin/ditto', [displayApp, path.join(stagingDir, 'PDF Editor.app')])
 fs.symlinkSync('/Applications', path.join(stagingDir, 'Applications'))
 
 run('hdiutil', [
   'create',
   '-volname',
-  `PDF 편집기 ${pkg.version}`,
+  `PDF Editor ${pkg.version}`,
   '-srcfolder',
   stagingDir,
   '-ov',
