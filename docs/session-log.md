@@ -21,6 +21,8 @@ domain: development
 - **그대로 둔 것**: package `name`(`pdf-editor`) → 저장 서명함·언어·스킨(`localStorage`)이 `%AppData%\pdf-editor` 에 그대로 남는다. appId, 앱 아이콘.
 - 버전 1.8.0 → **1.8.1**(package.json·package-lock).
 - **검증**: `npm run typecheck` 통과 · `npm test` **25 통과** · `npm run build` 통과. E2E(`e2e/*.cjs`)·맥 DMG 는 미실행(macOS 미검증 — todo).
+- **인스톨러**: `npm run dist:win` → `release/PDF-Editor-Setup-1.8.1.exe`(SHA `53e80972…`)를 구웠지만 **전달·설치하지 않음** — 이 PC 의 `PDF 편집기` 는 이 저장소가 아니라
+  pdf-editor-live 데스크톱 2.0.0(같은 appId, ADR-0005 로 흡수)이었다. 그쪽을 2.0.1 `PDF Editor` 로 바꿔 `D:\PDF Editor` 에 설치(pdf-editor-live session-log).
 
 ## 2026-10-29 (3) - 엔진 사본 갱신(`bda57ba`: 문서 수준 항목 전체 · 합치기/추출 통합)
 
