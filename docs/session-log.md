@@ -28,6 +28,8 @@ domain: development
 - **검증**: `npm run typecheck` 통과 · `npm test` **31 통과**(토큰 시험 6 추가) · `npm run build` 통과 · `xvfb-run -a node e2e/engine-smoke.cjs` 통과(ok 22, 악보 픽스처 없음 건너뜀, 한글 매뉴얼 30쪽 저장 2.2MB) ·
   `visual-check` 통과 · `search-check` 14 ok · `pages-check` 통과 · `draft-check` 14 PASS. 툴바 스크린샷(`e2e/05-subtoolbar.png`, 미추적)으로 두 색 아이콘·1px 구분선 확인.
 - 버전 1.8.1 -> **1.8.2**(package.json·package-lock), changelog 추가. `CLAUDE.md` 인스톨러 전달 명령의 `PDF-Editor-Setup-*.exe` glob 삭제를 이전 1.x 파일 하나만 지우게 고쳤고 `guides/packaging.md` 에 같은 appId·같은 파일 이름 주의를 적었다.
+- **인스톨러 전달(사용자 요청)**: `npm run dist:win` -> 바탕화면 `seonghyun\PDF-Editor-Setup-1.8.2.exe`(126 MB, SHA `42f4b0598ce1d9da…`). 1.8.1 때의 "전달하지 않음"을 이번엔 사용자가 바꿨다.
+  같은 폴더에 pdf-editor-live 데스크톱 `PDF-Editor-Setup-2.0.3.exe` 도 있다(같은 appId·같은 이름 규칙): 옛 1.8.x 만 이름으로 지웠다(없었음). 이 PC 설치는 하지 않음(2.x 가 설치돼 있어 같은 앱으로 취급될 수 있다, 설치는 사용자가 고른다).
 - **보류(todo)**: 설치 마법사 그림 생성기 `scripts/gen-icons.cjs` 의 11.5px(비트맵에 구워져 있고 pdf-editor-live 도 같은 그림을 쓴다), 서명 창의 남은 옛 간격.
 
 ## 2026-11-27 - 설치 표시 이름 PDF Editor 로 (v1.8.1)
