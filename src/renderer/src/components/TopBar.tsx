@@ -202,7 +202,7 @@ export default function TopBar({ busy, onPrint, onDownload, onDone, toolbar }: T
             '&:focus-visible': focusRing
           }}
         >
-          <FileText sx={{ fontSize: size.icon, color: color.accentPressed }} />
+          <FileText sx={{ fontSize: size.icon }} />
           <Box component="span" sx={{ fontSize: font.md, fontWeight: font.bold, whiteSpace: 'nowrap', color: color.text, display: { xs: 'none', sm: 'inline' } }}>
             {t('appName')}
           </Box>

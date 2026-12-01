@@ -23,7 +23,6 @@ import { DialogFooter, DialogHeader } from './ui/DialogBars'
 
 const INK_COLORS = ['#111111', '#1e99f5', '#5742ea']
 // 우리 브랜드 라이트 스킨 (흰 배경 + 빨간 강조)
-const DIVIDER = ui.gray[200]
 const ACTIVE = ui.brand[500]
 const CANVAS_BG = '#fff'
 
@@ -179,14 +178,13 @@ export default function SignDialog({ open, onClose }: { open: boolean; onClose: 
       maxWidth="lg"
       fullScreen={narrow}
       slotProps={{
-        backdrop: { sx: { bgcolor: 'rgba(16, 24, 40, .4)' } },
         paper: {
           sx: {
             width: narrow ? '100%' : 'min(720px, calc(100vw - 64px))',
             maxHeight: narrow ? '100%' : 'calc(100vh - 96px)',
             borderRadius: 0,
-            bgcolor: '#fff',
-            color: ui.gray[900],
+            bgcolor: ui.classic.color.canvas,
+            color: ui.classic.color.text,
             overflow: 'hidden',
             boxShadow: ui.classic.shadow.dialog
           }
@@ -198,7 +196,7 @@ export default function SignDialog({ open, onClose }: { open: boolean; onClose: 
           <DialogHeader
             title={t('signatures')}
             action={
-              <Button variant="contained" onClick={() => { resetDraft(); setMode('add') }} sx={primaryButtonSx}>
+              <Button variant="contained" onClick={() => { resetDraft(); setMode('add') }}>
                 {t('addSign')}
               </Button>
             }
@@ -261,7 +259,7 @@ export default function SignDialog({ open, onClose }: { open: boolean; onClose: 
           </Box>
 
           <DialogFooter sx={{ justifyContent: 'flex-end' }}>
-            <Button color="inherit" onClick={closeDialog} sx={secondaryButtonSx}>
+            <Button color="inherit" onClick={closeDialog}>
               {t('cancel')}
             </Button>
           </DialogFooter>
@@ -277,14 +275,8 @@ export default function SignDialog({ open, onClose }: { open: boolean; onClose: 
               drawingRef.current = false
               if (v === 0) setHasDrawing(false)
             }}
-            sx={{
-              minHeight: 46,
-              px: 3,
-              borderBottom: `1px solid ${DIVIDER}`,
-              '& .MuiTabs-indicator': { bgcolor: ACTIVE, height: 2.5 },
-              '& .MuiTab-root': { minHeight: 46, color: ui.gray[500], fontSize: 15, fontWeight: 700, mr: 1.5, textTransform: 'none' },
-              '& .Mui-selected': { color: `${ACTIVE} !important` }
-            }}
+            // 클래식 탭(테마 MuiTabs·MuiTab): 높이 24 고정, 선택해도 크기·굵기 그대로, 밑줄 없음
+            sx={{ px: `${ui.classic.space.base}px`, pt: `${ui.classic.space.sm}px` }}
           >
             <Tab label={t('draw')} />
             <Tab label={t('image')} />
@@ -342,9 +334,9 @@ export default function SignDialog({ open, onClose }: { open: boolean; onClose: 
                   />
                 </Box>
                 {!hasDrawing ? (
-                  <Typography sx={{ color: ui.gray[400], fontSize: 15, fontWeight: 600 }}>{t('signHere')}</Typography>
+                  <Typography sx={{ color: ui.classic.color.textMuted, fontSize: ui.classic.font.md }}>{t('signHere')}</Typography>
                 ) : (
-                  <Button variant="text" onClick={clearCurrentSignature} sx={clearButtonSx}>
+                  <Button variant="text" onClick={clearCurrentSignature}>
                     {t('clearSignature')}
                   </Button>
                 )}
@@ -379,7 +371,7 @@ export default function SignDialog({ open, onClose }: { open: boolean; onClose: 
                   {image ? (
                     <img src={image.dataUrl} style={{ maxWidth: '82%', maxHeight: 220, objectFit: 'contain', display: 'block' }} />
                   ) : (
-                    <Button variant="outlined" color="inherit" onClick={() => fileInputRef.current?.click()} sx={secondaryButtonSx}>
+                    <Button variant="outlined" color="inherit" onClick={() => fileInputRef.current?.click()}>
                       {t('chooseImage')}
                     </Button>
                   )}
@@ -394,11 +386,11 @@ export default function SignDialog({ open, onClose }: { open: boolean; onClose: 
                   />
                 </Box>
                 {image ? (
-                  <Button variant="text" onClick={clearCurrentSignature} sx={clearButtonSx}>
+                  <Button variant="text" onClick={clearCurrentSignature}>
                     {t('clearSignature')}
                   </Button>
                 ) : (
-                  <Typography sx={{ color: ui.gray[400], fontSize: 15, fontWeight: 600 }}>{t('selectOrDragImage')}</Typography>
+                  <Typography sx={{ color: ui.classic.color.textMuted, fontSize: ui.classic.font.md }}>{t('selectOrDragImage')}</Typography>
                 )}
               </Stack>
             )}
@@ -428,7 +420,7 @@ export default function SignDialog({ open, onClose }: { open: boolean; onClose: 
                     }}
                   />
                 </Box>
-                <Button variant="text" disabled={!typed.trim()} onClick={clearCurrentSignature} sx={clearButtonSx}>
+                <Button variant="text" disabled={!typed.trim()} onClick={clearCurrentSignature}>
                   {t('clearSignature')}
                 </Button>
                 <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: narrow ? '1fr' : '1fr 1fr', gap: 1 }}>
@@ -457,11 +449,7 @@ export default function SignDialog({ open, onClose }: { open: boolean; onClose: 
                       <Radio
                         checked={fontIdx === i}
                         size="small"
-                        sx={{
-                          color: ui.gray[400],
-                          '&.Mui-checked': { color: ACTIVE },
-                          p: 0
-                        }}
+                        sx={{ p: 0 }}
                       />
                       <Typography sx={{ fontFamily: font, fontSize: 24, lineHeight: 1, color: ui.gray[800], letterSpacing: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {typed || 'Signature'}
@@ -479,17 +467,15 @@ export default function SignDialog({ open, onClose }: { open: boolean; onClose: 
                 <Checkbox
                   checked={save}
                   onChange={(e) => setSave(e.target.checked)}
-                  sx={{ color: ui.gray[400], '&.Mui-checked': { color: ACTIVE } }}
                 />
               }
               label={t('saveSign')}
-              sx={{ color: ui.gray[700], '& .MuiFormControlLabel-label': { fontSize: 15, fontWeight: 600 } }}
             />
             <Box sx={{ flex: 1 }} />
-            <Button color="inherit" onClick={savedSigns.length > 0 ? () => { resetDraft(); setMode('library') } : closeDialog} sx={secondaryButtonSx}>
+            <Button color="inherit" onClick={savedSigns.length > 0 ? () => { resetDraft(); setMode('library') } : closeDialog}>
               {t('cancel')}
             </Button>
-            <Button variant="contained" disabled={!canConfirm} onClick={confirm} sx={{ ...primaryButtonSx, ml: 1.5 }}>
+            <Button variant="contained" disabled={!canConfirm} onClick={confirm} sx={{ ml: `${ui.classic.space.base}px` }}>
               {t('done')}
             </Button>
           </DialogFooter>
@@ -527,37 +513,5 @@ const cardIconSx = {
   '&:hover': { bgcolor: ui.brand[50], color: ui.brand[600], borderColor: ui.brand[500] }
 }
 
-const primaryButtonSx = {
-  bgcolor: ui.brand[500],
-  color: '#fff',
-  borderRadius: 0,
-  px: 2.5,
-  py: 0.9,
-  fontWeight: 700,
-  textTransform: 'none',
-  boxShadow: 'none',
-  '&:hover': { bgcolor: ui.brand[600], boxShadow: 'none' },
-  '&.Mui-disabled': { bgcolor: ui.gray[200], color: ui.gray[400] }
-}
 
-const secondaryButtonSx = {
-  border: `1px solid ${ui.gray[300]}`,
-  bgcolor: '#fff',
-  color: ui.gray[700],
-  borderRadius: 0,
-  px: 2.2,
-  py: 0.8,
-  fontWeight: 700,
-  textTransform: 'none',
-  boxShadow: ui.shadow.xs,
-  '&:hover': { bgcolor: ui.gray[50] }
-}
 
-const clearButtonSx = {
-  color: ui.brand[600],
-  fontSize: 14.5,
-  fontWeight: 700,
-  textTransform: 'none',
-  '&:hover': { bgcolor: ui.brand[50] },
-  '&.Mui-disabled': { color: ui.gray[400] }
-}

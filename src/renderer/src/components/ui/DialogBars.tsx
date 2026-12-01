@@ -4,15 +4,17 @@ import Typography from '@mui/material/Typography'
 import type { SxProps, Theme } from '@mui/material/styles'
 import { ui } from '@renderer/theme'
 
-const { chrome, space, font, surface } = ui.classic
+const { chrome, size, space, font, surface } = ui.classic
 const BAR_BORDER = `1px solid ${chrome.frame}`
+/** 제목 띠 28px · 13px 굵게 (MUI DialogTitle 과 같은 모양, sh-design-system DESIGN.md §4.9) */
+const HEAD_SX = { minHeight: size.dialogTitle, display: 'flex', alignItems: 'center', px: `${space.lg}px`, borderBottom: BAR_BORDER, background: surface.chrome, flexShrink: 0 } as const
 
-/** 다이얼로그 제목 줄 (px 3 / py 2, 아래 구분선). action 이 있으면 우측 끝에 놓는다 */
+/** 다이얼로그 제목 띠. action 이 있으면 우측 끝에 놓는다 */
 export function DialogHeader({ title, action }: { title: string; action?: React.ReactNode }): JSX.Element {
-  const label = <Typography sx={{ fontSize: font.xl, fontWeight: font.bold, whiteSpace: 'nowrap' }}>{title}</Typography>
-  if (!action) return <Box sx={{ px: `${space.lg}px`, py: `${space.base}px`, borderBottom: BAR_BORDER, background: surface.chrome }}>{label}</Box>
+  const label = <Typography sx={{ fontSize: font.lg, fontWeight: font.bold, lineHeight: font.lhTight, whiteSpace: 'nowrap' }}>{title}</Typography>
+  if (!action) return <Box sx={HEAD_SX}>{label}</Box>
   return (
-    <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ px: `${space.lg}px`, py: `${space.base}px`, borderBottom: BAR_BORDER, background: surface.chrome }}>
+    <Stack direction="row" justifyContent="space-between" alignItems="center" sx={HEAD_SX}>
       {label}
       {action}
     </Stack>

@@ -9,7 +9,7 @@ import ToggleButtonGroup from '@mui/material/ToggleButtonGroup'
 import { useEditor } from '@renderer/store/editor'
 import { useT } from '@renderer/i18n'
 import { ui } from '@renderer/theme'
-import { FilePen, FileText, FileUp, Languages, Shield, Zap } from './icons'
+import { FilePen, FileText, FileUp, FileUpLine, Languages, Shield, Zap } from './icons'
 import PanelTitle from './classic/PanelTitle'
 
 const { color, chrome, size, space, font, surface, shadow } = ui.classic
@@ -60,7 +60,7 @@ export default function Landing(): JSX.Element {
     <Box className="classic-app" sx={{ height: '100vh', display: 'flex', flexDirection: 'column', bgcolor: 'background.default' }}>
       {/* 타이틀 띠 */}
       <Box sx={{ height: size.titleBar, flexShrink: 0, display: 'flex', alignItems: 'center', gap: `${space.sm}px`, px: `${space.base}px`, background: surface.chrome, borderBottom: `1px solid ${chrome.frame}` }}>
-        <FileText sx={{ fontSize: size.icon, color: color.accentPressed }} />
+        <FileText sx={{ fontSize: size.icon }} />
         <Typography sx={{ fontSize: font.md, fontWeight: font.bold, whiteSpace: 'nowrap' }}>{t('appName')}</Typography>
         <Box sx={{ flex: 1 }} />
         {/* 언어 선택 */}
@@ -96,8 +96,9 @@ export default function Landing(): JSX.Element {
               gap: `${space.lg}px`
             }}
           >
-            <FileUp sx={{ fontSize: 32, color: color.textSecondary }} />
-            <Button variant="contained" startIcon={<FileUp />} onClick={openFile}>
+            {/* 두 색 그림은 16 격자의 2배(32)로만 키운다. 주 버튼 안은 흰 글자를 따르는 선 아이콘 */}
+            <FileUp sx={{ fontSize: size.iconLarge }} />
+            <Button variant="contained" startIcon={<FileUpLine />} onClick={openFile}>
               {t('choosePdf')}
             </Button>
             <Typography variant="body2" sx={{ color: color.textSecondary, whiteSpace: 'nowrap' }}>

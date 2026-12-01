@@ -1,7 +1,7 @@
 ---
 title: 배포 패키징 가이드
 created: 2026-07-09
-updated: 2026-07-10
+updated: 2026-12-01
 domain: packaging
 ---
 
@@ -50,6 +50,10 @@ Electron Builder 표준 명칭인 `x64` 파일명으로 통일한다. 새 버전
 - App ID: `seonghyunlee.pdfeditor` (`package.json`의 전역 `build.appId`)
 - Windows 표시 이름·설치 바로가기 이름은 `PDF Editor`(1.8.1~, 설치 앱 이름 규칙 2026-11-27 — 1.8.0 이하는 한글 `PDF 편집기`).
   설정·저장 서명함은 `%AppData%\pdf-editor`(package.json `name`)라 이름을 바꿔도 이어진다.
+
+**같은 appId·같은 파일 이름 규칙(2026-12-01)**: 모노레포 `~/pdf-editor-live/apps/desktop` 2.x 도 appId `seonghyunlee.pdfeditor`, 인스톨러 `PDF-Editor-Setup-<판>.exe` 다.
+바탕화면 `seonghyun` 폴더에는 두 인스톨러(1.x 와 2.x)가 같이 놓일 수 있으니 옛 판을 지울 때는 정확한 파일 이름만 지운다(`PDF-Editor-Setup-*.exe` glob 금지).
+같은 appId 라 같은 PC 에 1.x 를 설치하면 2.x 설치본과 같은 앱으로 취급될 수 있다: 설치 여부는 사용자가 고른다.
 
 2026-07-09 이전 Windows 설치본은 예전 appId 로 만들어졌을 수 있다. 새 인스톨러는
 `seonghyunlee.pdfeditor`를 쓰므로, 첫 Windows 실물 테스트에서 기존 설치본 업그레이드/제거 동작을 확인한다.

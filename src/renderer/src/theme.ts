@@ -6,8 +6,10 @@
  * `ui` 는 예전 TailAdmin 토큰 모양(gray 스케일·brand·accent·surface·shadow)을 **유지한 호환 뷰** — 110곳의 호출부가 그대로 동작하도록
  * 같은 키에 클래식 값을 매핑했다. 새 코드는 `ui.classic`(= classic/tokens) 를 쓴다.
  */
+import { createElement } from 'react'
 import { createTheme } from '@mui/material/styles'
 import { chrome, classic, color, focusRing, font, shadow, size, space, surface } from './classic/tokens'
+import { CheckboxIcon, CheckboxCheckedIcon, CheckboxIndeterminateIcon, RadioIcon, RadioCheckedIcon } from './components/checkIcons'
 
 export const ui = {
   gray: {
@@ -100,7 +102,7 @@ export const theme = createTheme({
           '&:active': { backgroundColor: color.accentPressed },
           '&.Mui-disabled': { backgroundColor: color.controlBottom, color: color.textDisabled, borderColor: color.border },
         },
-        containedError: { border: `1px solid ${color.danger}`, '&:hover': { backgroundColor: '#b8262e' } },
+        containedError: { border: `1px solid ${color.danger}`, '&:hover': { backgroundColor: color.dangerHover } },
         // 기본 버튼: 흰→회색 베벨 면 + 1px 진한 테두리
         outlined: {
           background: surface.bevel,
@@ -154,7 +156,7 @@ export const theme = createTheme({
           backgroundColor: color.input,
           boxShadow: 'none',
           '& .MuiOutlinedInput-notchedOutline': { borderColor: color.borderStrong, borderWidth: 1 },
-          '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: color.borderStrong },
+          '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: color.hoverEdge },
           '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: color.accent, borderWidth: 1 },
           '&.Mui-error .MuiOutlinedInput-notchedOutline': { borderColor: color.danger },
         },
@@ -197,9 +199,10 @@ export const theme = createTheme({
           color: color.text,
           whiteSpace: 'nowrap',
           '&:hover': { backgroundColor: chrome.toolbarFace },
-          '&.Mui-selected': { backgroundColor: color.accent, color: color.textOnAccent },
-          '&.Mui-selected:hover': { backgroundColor: color.accentHover },
-          '&.Mui-selected .MuiListItemIcon-root, &.Mui-selected .MuiTypography-root': { color: color.textOnAccent },
+          // 현재 값·켜진 항목 = 선택 면(accent-subtle) + 진한 글자 그대로(sh-design-system DESIGN.md §2·§4.5). 두 색 아이콘도 그대로 보인다
+          '&.Mui-selected': { backgroundColor: color.accentSubtle, color: color.text },
+          '&.Mui-selected:hover': { backgroundColor: color.accentSubtleHover },
+          '&.Mui-selected.Mui-focusVisible': { backgroundColor: color.accentSubtle },
           '&.Mui-focusVisible': focusRing,
           [TOUCH]: { minHeight: size.touch },
         },
@@ -214,12 +217,18 @@ export const theme = createTheme({
     },
     // 덮개는 대화상자에만 — 메뉴·팝오버의 투명 백드롭까지 어두워지지 않게
     MuiBackdrop: { styleOverrides: { root: { '&:not(.MuiBackdrop-invisible)': { backgroundColor: color.scrim } } } },
+    // 제목 띠 28px · 13px 굵게 (sh-design-system DESIGN.md §4.9)
     MuiDialogTitle: {
       styleOverrides: {
         root: {
-          fontSize: font.xl,
+          fontSize: font.lg,
           fontWeight: font.bold,
-          padding: `${space.base}px ${space.lg}px`,
+          lineHeight: font.lhTight,
+          height: size.dialogTitle,
+          display: 'flex',
+          alignItems: 'center',
+          flexShrink: 0,
+          padding: `0 ${space.lg}px`,
           background: surface.chrome,
           borderBottom: `1px solid ${chrome.frame}`,
           whiteSpace: 'nowrap',
@@ -321,13 +330,50 @@ export const theme = createTheme({
         },
       },
     },
-    MuiTab: { styleOverrides: { root: { textTransform: 'none', fontSize: font.md, fontWeight: font.regular, minHeight: size.ctlMd, padding: `0 ${space.lg}px`, whiteSpace: 'nowrap', '&.Mui-selected': { fontWeight: font.bold, color: color.text } } } },
-    MuiTabs: { styleOverrides: { root: { minHeight: size.ctlMd }, indicator: { height: 2, backgroundColor: color.accent } } },
-    MuiCheckbox: { defaultProps: { size: 'small', disableRipple: true }, styleOverrides: { root: { padding: space.sm, color: color.borderStrong, '& svg': { fontSize: size.icon }, '&.Mui-checked': { color: color.accent } } } },
-    MuiRadio: { defaultProps: { size: 'small', disableRipple: true }, styleOverrides: { root: { padding: space.sm, '& svg': { fontSize: size.icon }, '&.Mui-checked': { color: color.accent } } } },
+    // 탭(DESIGN.md §4.4): 높이 24 고정. 활성 = 흰 면 + frame 테두리(아래선 없이 본문과 이어짐), 비활성 = 상태 줄 면 + 보조 글자.
+    // 선택해도 크기·굵기가 변하지 않고 밑줄 indicator 가 없다. 탭이 띠의 아래선(-1px)을 덮어야 해서 overflow 를 연다
+    MuiTab: {
+      styleOverrides: {
+        root: {
+          textTransform: 'none',
+          fontSize: font.md,
+          fontWeight: font.regular,
+          lineHeight: font.lhTight,
+          minHeight: size.tab,
+          height: size.tab,
+          minWidth: 0,
+          padding: `0 ${space.xl}px`,
+          marginBottom: -1,
+          whiteSpace: 'nowrap',
+          border: `1px solid ${chrome.frame}`,
+          background: surface.status,
+          color: color.textSecondary,
+          '&:hover': { borderColor: color.hoverEdge, borderBottomColor: chrome.frame },
+          '&.Mui-selected': { fontWeight: font.regular, color: color.text, background: color.canvas, borderColor: chrome.frame, borderBottomColor: color.canvas },
+          '&.Mui-focusVisible': focusRing,
+        },
+      },
+    },
+    MuiTabs: {
+      styleOverrides: {
+        root: { minHeight: size.tab, overflow: 'visible', borderBottom: `1px solid ${chrome.frame}` },
+        scroller: { overflow: 'visible !important' },
+        flexContainer: { alignItems: 'flex-end', gap: space.xs, padding: `0 ${space.sm}px` },
+        indicator: { display: 'none' },
+      },
+    },
+    // 체크박스·라디오(DESIGN.md §4.6): 13px 흰 상자 + 1px border-strong, 체크는 진한 글자색(accent 채움 아님), hover 테두리 hover-edge
+    MuiCheckbox: {
+      defaultProps: { size: 'small', disableRipple: true, icon: createElement(CheckboxIcon), checkedIcon: createElement(CheckboxCheckedIcon), indeterminateIcon: createElement(CheckboxIndeterminateIcon) },
+      styleOverrides: { root: { padding: space.sm, color: color.borderStrong, '& svg': { fontSize: size.icon }, '&:hover': { color: color.hoverEdge }, '&.Mui-checked, &.MuiCheckbox-indeterminate': { color: color.borderStrong }, '&.Mui-checked:hover': { color: color.hoverEdge }, '&.Mui-disabled': { color: color.border } } },
+    },
+    MuiRadio: {
+      defaultProps: { size: 'small', disableRipple: true, icon: createElement(RadioIcon), checkedIcon: createElement(RadioCheckedIcon) },
+      styleOverrides: { root: { padding: space.sm, color: color.borderStrong, '& svg': { fontSize: size.icon }, '&:hover, &.Mui-checked:hover': { color: color.hoverEdge }, '&.Mui-checked': { color: color.borderStrong } } },
+    },
     MuiSwitch: { styleOverrides: { root: { '& .Mui-checked': { color: color.accent }, '& .Mui-checked + .MuiSwitch-track': { backgroundColor: `${color.accent} !important` } } } },
     MuiFormControlLabel: { styleOverrides: { label: { fontSize: font.md } } },
-    MuiLink: { defaultProps: { underline: 'hover' }, styleOverrides: { root: { color: color.accentPressed, textDecorationColor: 'currentColor' } } },
+    MuiLink: { defaultProps: { underline: 'hover' }, styleOverrides: { root: { color: color.link, textDecorationColor: 'currentColor' } } },
     MuiDrawer: { styleOverrides: { paper: { borderLeft: `1px solid ${chrome.frame}`, boxShadow: shadow.dialog, backgroundImage: 'none' } } },
     MuiPaginationItem: { styleOverrides: { root: { borderRadius: 0, fontSize: font.md, minWidth: size.ctlMd, height: size.ctlMd, [TOUCH]: { minWidth: size.touch, height: size.touch } } } },
     MuiTableCell: { styleOverrides: { root: { fontSize: font.md, padding: `0 ${space.base}px`, height: size.row, borderBottom: `1px solid ${color.grid}`, whiteSpace: 'nowrap' }, head: { background: surface.bevel, fontWeight: font.regular, height: size.ctlMd } } },

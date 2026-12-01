@@ -28,7 +28,9 @@ function PaneBtn({ icon, title, onClick, disabled, on }: { icon: JSX.Element; ti
             height: 16,
             border: '1px solid transparent',
             color: color.textSecondary,
-            '& svg': { fontSize: 14 },
+            // 기호(꺾쇠)는 14, 두 색 그림은 16 격자 그대로(축소하면 흐려진다)
+            '& svg': { fontSize: 14, flexShrink: 0 },
+            '& svg.sh-icon2': { fontSize: size.icon },
             '&:hover': { bgcolor: color.canvas, borderColor: color.hoverEdge, color: color.text },
             '&.Mui-focusVisible': focusRing,
             '&.Mui-disabled': { color: color.textDisabled },

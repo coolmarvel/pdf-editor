@@ -78,9 +78,9 @@ export function Group({ label, tooltip, children, testId }: { label?: string; to
   )
 }
 
-/** 음각 세로 구분선 (진한 선 + 흰 선) */
+/** 세로 구분선: 1px 단선, 높이 18, 좌우 4 (sh-design-system DESIGN.md §4.2, 흰 하이라이트 없음) */
 export function GDivider(): JSX.Element {
-  return <Box aria-hidden sx={{ width: '2px', height: 18, flexShrink: 0, mx: `${space.xs}px`, borderLeft: `1px solid ${chrome.separator}`, borderRight: `1px solid ${color.canvas}` }} />
+  return <Box aria-hidden sx={{ width: '1px', height: 18, flexShrink: 0, mx: `${space.sm}px`, bgcolor: chrome.separator }} />
 }
 
 /** 정사각 아이콘 토글/버튼 (베벨 면). on 이면 눌린 면 */

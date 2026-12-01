@@ -477,7 +477,7 @@ function PaletteControl({
           ) : (
             <NoneSwatch size={18} />
           )}
-          <IconChevronDown sx={{ fontSize: 15, color: ui.gray[500] }} />
+          <IconChevronDown sx={{ fontSize: 12, color: ui.gray[500] }} />
         </ButtonBase>
       </Tooltip>
       <Popover
@@ -573,10 +573,10 @@ function OpacityControl({
           onClick={(e) => setAnchor(e.currentTarget)}
           sx={{ ...boxBtnSx, px: 1 }}
         >
-          <Typography sx={{ fontSize: 14.5, minWidth: 38, textAlign: "left" }}>
+          <Typography sx={{ fontSize: ui.classic.font.md, minWidth: 38, textAlign: "left" }}>
             {Math.round(value * 100)}%
           </Typography>
-          <IconChevronDown sx={{ fontSize: 15, color: ui.gray[500] }} />
+          <IconChevronDown sx={{ fontSize: 12, color: ui.gray[500] }} />
         </ButtonBase>
       </Tooltip>
       <Popover

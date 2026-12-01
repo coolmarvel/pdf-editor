@@ -129,10 +129,8 @@ function ToolBtn({
               fontSize: 12,
               fontFamily: "inherit",
               whiteSpace: "nowrap",
-              "& svg": {
-                fontSize: size.icon,
-                color: active ? color.accentPressed : color.textSecondary,
-              },
+              // 두 색 아이콘은 색이 그림에 들어 있어 켜짐에도 다시 칠하지 않는다(눌린 면이 상태를 보여 준다)
+              "& svg": { fontSize: size.icon, color: color.textSecondary },
               "&:active": { background: surface.pressed },
               "&.Mui-focusVisible": focusRing,
               "&.Mui-disabled": {
@@ -176,18 +174,17 @@ function ToolBtn({
   );
 }
 
-/** 음각 세로 구분선 (진한 선 + 흰 선) */
+/** 세로 구분선: 1px 단선, 높이 18, 좌우 4 (sh-design-system DESIGN.md §4.2, 흰 하이라이트 없음) */
 function GDivider(): JSX.Element {
   return (
     <Box
       aria-hidden
       sx={{
-        width: "2px",
+        width: "1px",
         height: 18,
         flexShrink: 0,
-        mx: `${space.xs}px`,
-        borderLeft: `1px solid ${chrome.separator}`,
-        borderRight: `1px solid ${color.canvas}`,
+        mx: `${space.sm}px`,
+        bgcolor: chrome.separator,
       }}
     />
   );
@@ -255,7 +252,6 @@ function LayoutBtn({
         onClick={onClick}
         sx={{
           ...(selected ? pressedSx : null),
-          ...(selected ? { color: color.accentPressed } : null),
         }}
       >
         {children}
@@ -462,7 +458,7 @@ export default function Toolbar(p: ToolbarProps): JSX.Element {
         scrollbarWidth: "none",
         "&::-webkit-scrollbar": { display: "none" },
         background: surface.toolbar,
-        borderBottom: `1px solid ${chrome.frame}`,
+        borderBottom: `1px solid ${chrome.toolbarHairline}`,
         "&::after": { content: '""', flex: "0 0 4px" },
         "@media (pointer: coarse)": { height: size.touch + 4 },
       }}

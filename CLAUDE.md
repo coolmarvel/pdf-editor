@@ -29,7 +29,8 @@
    ```bash
    npm run dist:win
    V=$(node -p "require('./package.json').version")
-   rm -f /mnt/c/Users/user/Desktop/seonghyun/PDF-Editor-Setup-*.exe /mnt/c/Users/user/Desktop/seonghyun/PDF편집기-Setup-*.exe   # 옛 버전 정리
+   # 옛 1.x 만 지운다: pdf-editor-live 데스크톱 2.x 도 같은 이름 PDF-Editor-Setup-<판>.exe 로 같은 폴더에 놓인다(2026-12-01). PDF-Editor-Setup-*.exe 전체 glob 금지
+   rm -f "/mnt/c/Users/user/Desktop/seonghyun/PDF-Editor-Setup-<이전 1.x 판>.exe"
    cp "release/PDF-Editor-Setup-$V.exe" "/mnt/c/Users/user/Desktop/seonghyun/"
 
    # macOS에서 DMG가 필요할 때:

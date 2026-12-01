@@ -90,6 +90,8 @@ async function main() {
   }
 
   async function open(name, bytes) {
+    // 첫 창은 번들 실행 전에 돌아올 수 있다(부하가 큰 PC): 스토어가 붙을 때까지 기다린다
+    await win.waitForFunction(() => !!window.__editor);
     await win.evaluate(() => {
       const s = window.__editor.getState();
       if (s.phase !== "landing") s.closeDocument();

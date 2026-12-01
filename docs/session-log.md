@@ -1,7 +1,7 @@
 ---
 title: 세션 로그
 created: 2026-07-08
-updated: 2026-11-27
+updated: 2026-12-01
 domain: development
 ---
 
@@ -9,6 +9,26 @@ domain: development
 
 이 파일이 **"언제 무슨 일이 있었나"의 SSOT**다. 세션마다 최상단에 블록 추가.
 (2026-07-08부터 git 에 올리지만 커밋/푸시는 사용자가 직접·성긴 단위 — git history 를 이력 SSOT 로 삼지 않는다.)
+
+## 2026-12-01 - sh-design-system v0.1.3 적용 + 두 색 평면 아이콘 (v1.8.2)
+
+- **요청**: sh-design-system 을 쓰는 저장소 전체에 v0.1.3 계약(토큰, 회색 기본 크롬, 맑은 고딕·10px 이상·정수 px, 데스크톱 두 색 평면 아이콘)을 적용하고 커밋·push(사용자 요청).
+  웹 쪽 `~/pdf-editor-live` 데스크톱 2.0.3 과 같은 작업이고, 공유 파일은 그쪽에서 만든 것을 옮겼다(그 저장소 `docs/guides/editor-sync.md` 2026-12-01 절).
+- **디자인 시스템 설치**: `node ~/sh-design-system/bin/sh-ds.mjs init --platform css,js --theme brand-compositor` -> `sh-ds.json`·`design-tokens/` 추가, 레퍼런스 원본 `.claude/data/` 는
+  `.gitignore`. 이 저장소에 없던 `DESIGN.md` 를 새로 썼다(웹 DESIGN.md 를 가리키고 이 저장소 차이만).
+- **값 동일 복사(세미콜론만 다름)**: `classic/tokens.ts`(accent `#336ef1`·`dangerSubtle` `#fef2f2`·`link`·`dangerHover`·아이콘 팔레트 26색·대화상자 제목/탭/스크롤바/큰 아이콘 크기·돋움 뺀 UI 글꼴) ·
+  `classic/skins.ts`(13종에 `toolbarHairline`·`tabDivider`) · `classic/base.css`(스크롤바 12px, 두 색 아이콘 비활성 0.35) · `components/checkIcons.tsx`(신규) ·
+  `components/icons.tsx`(웹과 같은 두 색 그림, 이 저장소에 있는 export 만 + `FileUpLine`; `data-testid` 그대로라 `pages-check`·`visual-check` 선택자 유지).
+- **손으로 옮긴 것**: `theme.ts`(대화상자 제목 28px·13px, 입력 hover, 탭 24px 고정·굵기 불변·밑줄 없음, 체크박스·라디오, 메뉴 선택 행 accent-subtle, 링크 색, 호환 `ui` 뷰 유지) ·
+  `GDivider` 1px 단선(`classic/bar.tsx`·`Toolbar.tsx`) · 툴바 아래선 hairline · 켜진 도구·레이아웃 버튼 아이콘 재색칠 제거 · `ui/DialogBars.tsx` 제목 띠 · 랜딩 큰 아이콘 32px·주 버튼 안 선 아이콘 ·
+  상태 줄 두 색 아이콘 16px.
+- **이 저장소만**: `SignDialog.tsx` 의 옛 TailAdmin 탭(46px·15px 굵게·2.5px 밑줄)·어두운 덮개·버튼 sx 를 테마로 돌리고 15px·14.5px 글자를 12px 로, `SubToolbar.tsx` 불투명도 14.5px -> 12px.
+- **검사 추가·수정**: `test/tokens.test.ts`(node:test, 토큰·회색 스킨·아이콘 팔레트·글꼴·크기 vs `design-tokens/js/tokens.json`) · `e2e/engine-smoke.cjs` 가 첫 창을 받자마자 `window.__editor` 를 읽어
+  부하가 큰 PC 에서 번들 실행 전이면 실패하던 것에 준비 대기(`waitForFunction`) 추가(검사 내용은 그대로).
+- **검증**: `npm run typecheck` 통과 · `npm test` **31 통과**(토큰 시험 6 추가) · `npm run build` 통과 · `xvfb-run -a node e2e/engine-smoke.cjs` 통과(ok 22, 악보 픽스처 없음 건너뜀, 한글 매뉴얼 30쪽 저장 2.2MB) ·
+  `visual-check` 통과 · `search-check` 14 ok · `pages-check` 통과 · `draft-check` 14 PASS. 툴바 스크린샷(`e2e/05-subtoolbar.png`, 미추적)으로 두 색 아이콘·1px 구분선 확인.
+- 버전 1.8.1 -> **1.8.2**(package.json·package-lock), changelog 추가. `CLAUDE.md` 인스톨러 전달 명령의 `PDF-Editor-Setup-*.exe` glob 삭제를 이전 1.x 파일 하나만 지우게 고쳤고 `guides/packaging.md` 에 같은 appId·같은 파일 이름 주의를 적었다.
+- **보류(todo)**: 설치 마법사 그림 생성기 `scripts/gen-icons.cjs` 의 11.5px(비트맵에 구워져 있고 pdf-editor-live 도 같은 그림을 쓴다), 서명 창의 남은 옛 간격.
 
 ## 2026-11-27 - 설치 표시 이름 PDF Editor 로 (v1.8.1)
 

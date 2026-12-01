@@ -1,9 +1,10 @@
 /**
  * 클래식 디자인 토큰 — `~/pdf-editor-live/packages/editor/src/renderer/classic/tokens.ts` 와 **값 동일(공유 SSOT, 수동 동기화)** (ADR-0004, 2026-10-12). 루트 `DESIGN.md` 는 이 값의 문서 투영이다.
+ * 값은 sh-design-system v0.1.3 `brand-compositor` 테마(`design-tokens/`, `sh-ds.json`)와 같다. `test/tokens.test.ts` 가 어긋남을 잡는다.
  *
  * 형태 언어는 자매 프로젝트 `~/sh-compositor`·`~/sh-web-editor`·`~/sh-econsent` 와 같다:
  * DEXT5 계열 크롬(실측 팔레트, 스킨 13종) + Money Forward 베벨 버튼(흰→회색 세로 그라데이션) + Palantir 데스크톱 밀도.
- * 반경 0 · 1px 테두리 · 12px 맑은 고딕/돋움 · 24px 컨트롤 · 안쪽 1px 점선 포커스 · 그림자는 팝오버/대화상자에만 짧고 옅게.
+ * 반경 0 · 1px 테두리 · 12px 맑은 고딕 · 24px 컨트롤 · 안쪽 1px 점선 포커스 · 그림자는 팝오버/대화상자에만 짧고 옅게.
  *
  * 값은 두 경로로 쓰인다:
  *  1) `applyTokens()` 가 `:root` 의 CSS 변수로 주입 → `base.css` 와 sx 의 var() 참조
@@ -13,8 +14,8 @@
 import { SKINS, type ChromeSkin, type SkinName } from './skins'
 
 export const color = {
-  // 강조 — 주 버튼·선택·링크·포커스에만. 배지·성공에 재사용하지 않는다 (sh-compositor 브랜드 파랑)
-  accent: '#3b74f2',
+  // 강조: 주 버튼·선택·포커스에만. 배지·성공에 재사용하지 않는다. 브랜드 파랑 #3b74f2 는 흰 글자 대비 4.23 이라 AA 4.5 를 넘는 가장 가까운 음영(sh-design-system 0.1.3)
+  accent: '#336ef1',
   accentHover: '#2c5cd9',
   accentPressed: '#2149b3',
   accentSubtle: '#eef3fe',
@@ -37,9 +38,13 @@ export const color = {
   textMuted: '#6e7683',
   textOnAccent: '#ffffff',
   textDisabled: '#a2a8b3',
+  /** UI 링크(편집 콘텐츠 안 링크는 브라우저 기본 파랑) */
+  link: '#1d5fd6',
   // 의미 — 삭제류 버튼은 빨강(.omd/preferences 2026-08-31)
   danger: '#d42f37',
-  dangerSubtle: '#fdecec',
+  dangerSubtle: '#fef2f2',
+  /** 위험(채움) 버튼 hover: 조금 어둡게(DESIGN.md §4.1, 디자인 시스템에 토큰이 없어 이 프로젝트 값) */
+  dangerHover: '#b8262e',
   dangerBorder: '#f1a9ad',
   success: '#15803d',
   successSubtle: '#e7f5ec',
@@ -58,6 +63,40 @@ export const color = {
   scrim: 'rgba(0, 0, 0, 0.15)',
 } as const
 
+/**
+ * 두 색 평면 아이콘 팔레트(sh-design-system 0.1.3 DESIGN.md §7, `--sh-color-icon-*`). 색 면은 `-light` 또는 기본색, 윤곽은 같은 색의 `-dark`.
+ * 종이·문서 몸통은 `paper` 면 + `line` 윤곽, 종이 안 글줄은 `lineLight`, 글자 아이콘은 `ink`. 의미: 파랑 = 입력·문서 동작, 초록 = 추가·확인,
+ * 빨강 = 삭제·경고, 보라 = 구조, 청록 = 데이터, 주황 = 계산, 노랑 = 강조·폴더. 그림은 `components/icons.tsx`.
+ */
+export const icon = {
+  blue: '#2f7ed8',
+  blueDark: '#1a5499',
+  blueLight: '#cfe3f9',
+  green: '#3aa14b',
+  greenDark: '#237a33',
+  greenLight: '#d3eecf',
+  orange: '#f28c1e',
+  orangeDark: '#b0600d',
+  orangeLight: '#fde3c3',
+  red: '#e0413a',
+  redDark: '#a8261f',
+  redLight: '#fad5d2',
+  purple: '#8c58c7',
+  purpleDark: '#62389c',
+  purpleLight: '#e8dcf7',
+  teal: '#16a2a0',
+  tealDark: '#0d7473',
+  tealLight: '#caedec',
+  yellow: '#f7c531',
+  yellowDark: '#a27904',
+  yellowLight: '#fff1c2',
+  line: '#56616f',
+  lineLight: '#a7b0bc',
+  ink: '#2d3540',
+  paper: '#ffffff',
+  paperShade: '#e2e7ee',
+} as const
+
 export const shadow = {
   raised: '2px 2px 4px rgba(0, 0, 0, 0.18)',
   dialog: '3px 3px 6px rgba(0, 0, 0, 0.22)',
@@ -66,16 +105,19 @@ export const shadow = {
 } as const
 
 export const font = {
-  /** Windows 맑은 고딕 우선(sh-form-designer: 돋움은 11.5px·합성 굵게에서 깨졌다), 그다음 돋움·Apple SD·Noto */
-  sans: `'Malgun Gothic', '맑은 고딕', Dotum, '돋움', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', Arial, sans-serif`,
+  /**
+   * 맑은 고딕 -> Apple SD -> Noto 순(sh-design-system 0.1.3 `--sh-font-family-ui`). 돋움은 넣지 않는다: 굵은 글꼴이 없어 합성 굵게가 번지고
+   * 작은 크기에서 비트맵 글리프가 깨진다. 글자 크기는 정수 px, 10px 미만 금지. PDF 본문 서체 대응(`editor/fonts.ts`)은 이 규칙과 별개다.
+   */
+  sans: `'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Noto Sans KR', sans-serif`,
   mono: `'Cascadia Mono', Consolas, 'D2Coding', ui-monospace, monospace`,
   /** 타임스탬프·배지·보조 */
   xs: 11,
   /** 본문·라벨·버튼 — 기본 */
   md: 12,
-  /** 섹션 제목·강조 */
+  /** 대화상자 제목·섹션 강조 */
   lg: 13,
-  /** 대화상자 제목 */
+  /** 화면 제목(크롬 글자 상한) */
   xl: 14,
   /** 화면 제목 */
   xxl: 16,
@@ -101,10 +143,18 @@ export const size = {
   statusBar: 22,
   /** 패널 제목 띠 */
   panelTitle: 22,
+  /** 대화상자 제목 띠 */
+  dialogTitle: 28,
+  /** 탭: 활성·비활성 같은 높이 */
+  tab: 24,
+  /** 스크롤바 폭 */
+  scrollbar: 12,
   /** 목록 행 */
   row: 22,
   sidebar: 220,
   icon: 16,
+  /** 큰 아이콘(16 그림의 2배 정수 배율만, 그 사이 크기는 흐려진다) */
+  iconLarge: 32,
   /** 터치(pointer: coarse) 최소 타깃 — 웹 e2e 가 40px 을 단언한다(공유 값) */
   touch: 40,
 } as const
@@ -128,6 +178,8 @@ export const chrome = {
   toolbarLight: v('toolbarLight'),
   toolbarFace: v('toolbarFace'),
   toolbarRow2Bottom: v('toolbarRow2Bottom'),
+  /** 툴바 줄 아래 1px */
+  toolbarHairline: v('toolbarHairline'),
   toolbarEdge: v('toolbarEdge'),
   pressed: v('pressed'),
   pressedLight: v('pressedLight'),
@@ -136,6 +188,7 @@ export const chrome = {
   statusLight: v('statusLight'),
   statusFace: v('statusFace'),
   tabActive: v('tabActive'),
+  tabDivider: v('tabDivider'),
 } as const
 
 /** 컴포넌트에서 쓰는 합성 값 — 베벨 면·띠는 여기서만 만든다 */
@@ -159,7 +212,7 @@ export const surface = {
 /** 포커스 — 클래식 포커스 사각형(안쪽 1px 점선). outline:none 단독 사용 금지 */
 export const focusRing = { outline: `1px dotted ${color.text}`, outlineOffset: '-3px' } as const
 
-export const classic = { color, chrome, shadow, font, size, space, surface, focusRing } as const
+export const classic = { color, chrome, icon, shadow, font, size, space, surface, focusRing } as const
 
 const SKIN_KEY = 'pdf.skin'
 export const DEFAULT_SKIN: SkinName = 'gray'
@@ -168,6 +221,8 @@ export const DEFAULT_SKIN: SkinName = 'gray'
 export function applyTokens(root: HTMLElement = document.documentElement): void {
   const set = (name: string, value: string | number): void => root.style.setProperty(name, typeof value === 'number' ? `${value}px` : value)
   for (const [k, val] of Object.entries(color)) set(`--c-${kebab(k)}`, val)
+  // 아이콘 팔레트는 디자인 시스템 이름 그대로(`--sh-color-icon-*`) 둔다
+  for (const [k, val] of Object.entries(icon)) set(`--sh-color-icon-${kebab(k)}`, val)
   for (const [k, val] of Object.entries(shadow)) set(`--shadow-${kebab(k)}`, val)
   for (const [k, val] of Object.entries(size)) set(`--size-${kebab(k)}`, val)
   for (const [k, val] of Object.entries(space)) set(`--space-${kebab(k)}`, val)
